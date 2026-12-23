@@ -1,6 +1,6 @@
 /**
- * L'avviso sotto il bottone d'invio dei due form. L'elenco dei servizi sta nel footer della
- * landing (`#dati-personali`); «già mentre la scrivi» invece sta solo qui: non toglierlo.
+ * L'avviso sotto il bottone d'invio dei due form. L'elenco completo dei servizi sta in
+ * `/privacy`; «già mentre la scrivi» invece sta solo qui: non toglierlo.
  */
 export function PrivacyNote({ luogo }: { luogo: "destinazione" | "città di partenza" }) {
   return (
@@ -18,7 +18,7 @@ export function PrivacyNote({ luogo }: { luogo: "destinazione" | "città di part
       ).{" "}
       {/* In un'altra scheda: in questa si perderebbe ciò che è già stato scritto. */}
       <a
-        href="/#dati-personali"
+        href="/privacy"
         target="_blank"
         rel="noopener noreferrer"
         className="underline underline-offset-4"

@@ -382,7 +382,7 @@ describe("ItineraryForm — dati personali", () => {
 
     expect(screen.getByText(/Google Gemini; la destinazione, già mentre la scrivi, a LocationIQ/)).toBeInTheDocument();
     const rimando = screen.getByRole("link", { name: /^Altro sui dati personali ?\(si apre in una nuova scheda\)$/ });
-    expect(rimando).toHaveAttribute("href", "/#dati-personali");
+    expect(rimando).toHaveAttribute("href", "/privacy");
     // In un'altra scheda: in questa si perderebbe ciò che è già stato scritto.
     expect(rimando).toHaveAttribute("target", "_blank");
   });

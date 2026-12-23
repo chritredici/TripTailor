@@ -101,6 +101,12 @@ export function SiteFooter() {
               Nessun account né database. Ciò che inserisci va a Google Gemini e, in parte, a
               LocationIQ, Open-Meteo e overpass.ch. Sito e statistiche: Vercel.
             </p>
+            <Link
+              href="/privacy"
+              className="inline-block py-3 text-sm text-primary underline-offset-4 sm:py-1.5 hover:underline"
+            >
+              Informativa sulla privacy
+            </Link>
           </div>
 
           <div>

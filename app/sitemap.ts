@@ -7,5 +7,6 @@ export default function sitemap(): MetadataRoute.Sitemap {
     { url: SITE_URL, priority: 1 },
     { url: `${SITE_URL}/crea`, priority: 0.8 },
     { url: `${SITE_URL}/scopri`, priority: 0.8 },
+    { url: `${SITE_URL}/privacy`, priority: 0.3 },
   ];
 }

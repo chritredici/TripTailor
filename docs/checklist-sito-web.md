@@ -47,23 +47,23 @@ produzione di questo ramo.
 
 | | Voce | Esito | Prova o prossimo passo |
 |---|---|---|---|
-| ⚖️🔴 | Titolare | 👤 | nome e contatto da indicare |
-| ⚖️🔴 | Base giuridica per ogni finalità | 👤 | da decidere insieme all'informativa |
-| ⚖️🔴 | Principi (art. 5) | 👤 | raccolta minima e nessun database: fatto; restano da scrivere tempi e motivazioni |
+| ⚖️🔴 | Titolare | ✅ | nome e contatto in `/privacy` |
+| ⚖️🔴 | Base giuridica per ogni finalità | ✅ | indicata per ogni finalità in `/privacy` |
+| ⚖️🔴 | Principi (art. 5) | ✅ | raccolta minima, nessun database; finalità e tempi scritti in `/privacy` |
 | ⚖️🔴 | Privacy by design | ✅ | nessun account, nessuna conservazione sui nostri server, query esclusa dalle statistiche |
-| ⚖️🔴 | Dati particolari | 👤 | non sono richiesti, ma i campi liberi li permettono: tenerne conto nell'informativa |
-| ⚖️🔴 | Informativa | 👤 | testo breve nel footer (`#dati-personali`); per la versione completa servono i dati del titolare |
+| ⚖️🔴 | Dati particolari | ✅ | non sono richiesti; `/privacy` chiede di non scriverli nei campi liberi |
+| ⚖️🔴 | Informativa | ✅ | completa in `app/privacy/page.tsx`, breve nel footer; non è stata rivista da un legale |
 | ⚖️🔴 | Link vicino a ogni form | ✅ | `components/privacy-note.tsx` sotto entrambi i bottoni |
 | ⚖️🔴 | Minori | ✅ | l'età di un bambino è un dato del viaggio; il sito non si rivolge a minori |
-| ⚖️🟡 | Procedura e contatto per le richieste | 👤 | serve un indirizzo |
-| ⚖️🟡 | Saper eseguire i diritti | 👤 | da noi non c'è un archivio da cercare; resta ciò che tengono i fornitori |
+| ⚖️🟡 | Procedura e contatto per le richieste | ✅ | email in `/privacy`; Christian risponde entro un mese |
+| ⚖️🟡 | Saper eseguire i diritti | ✅ | da noi non c'è un archivio da cercare; per il resto si scrive ai fornitori |
 | ⚖️🔴 | Contratti coi fornitori (DPA) | 👤 | Vercel, Google, LocationIQ, overpass.ch, Open-Meteo |
-| ⚖️🟡 | Dati fuori dallo Spazio economico europeo | 👤 | verificare le garanzie nei DPA |
+| ⚖️🟡 | Dati fuori dallo Spazio economico europeo | 👤 | descritti in `/privacy`; verificare le garanzie nei DPA |
 | ⚖️🟡 | Registro dei trattamenti | 👤 | l'inventario qui sopra è la base |
 | ⚖️🔴 | Misure di sicurezza | ✅ | vedi la sezione 6 |
 | ⚖️🟡 | Violazioni dei dati | 👤 | decidere chi controlla e chi avvisa (Garante entro 72 ore) |
 | ⚖️🟡 | Cancellazione automatica | ✅ | nessun database; `sessionStorage` si svuota con la scheda. I log di Vercel seguono i suoi tempi |
-| ⚖️🔴 | Cookie tecnici citati nell'informativa | 👤 | nessun cookie nostro; `sessionStorage` va citato nella versione completa |
+| ⚖️🔴 | Cookie tecnici citati nell'informativa | ✅ | nessun cookie nostro; `sessionStorage` è citato in `/privacy` |
 | ⚖️🔴 | Analytics senza banner | ✅ | condizioni verificate nella documentazione di Vercel (vedi `TRACCIA`) |
 | ⚖️🔴 | Font ospitati sul proprio server | ✅ | `next/font` li serve dal sito; quelli del PDF sono in `public/fonts` |
 
@@ -76,7 +76,7 @@ produzione di questo ramo.
 | ⚖️🔴 | Persone riconoscibili | ✅ | nessuna foto né testimonianza |
 | ⚖️🔴 | AI: avviso sul chatbot | ✅ | nessun chatbot; il sito dice che itinerari e stime sono dell'AI |
 | ⚖️🔴 | AI: deepfake e testi pubblici | ✅ | nessuno |
-| ⚖️🔴 | AI: privacy col fornitore | 👤 | Gemini è nominato nel footer e sotto i form; ricontrollare piano e uso dei dati |
+| ⚖️🔴 | AI: privacy col fornitore | 👤 | Gemini è nominato in `/privacy`, nel footer e sotto i form; ricontrollare piano e uso dei dati |
 | 🔴 | AI: limiti tecnici | 👤 | limiti di lunghezza, risposte validate e nessun accesso ad altri dati: fatto; confermare il tetto di spesa |
 | 🟢 | Termini d'uso | 👤 | facoltativi |
 
@@ -142,10 +142,10 @@ produzione di questo ramo.
 | | Voce | Esito | Prova o prossimo passo |
 |---|---|---|---|
 | 🔴 | `noindex` assente in produzione | ✅ | verificato online |
-| 🟡 | Title e description | ✅ | propri per `/`, `/crea` e `/scopri` |
+| 🟡 | Title e description | ✅ | propri per `/`, `/crea`, `/scopri` e `/privacy` |
 | 🟡 | Sitemap e robots.txt | ✅ | `app/sitemap.ts`, `app/robots.ts` |
 | 🟡 | URL e canonical | ✅ | verificati online |
-| 🟡 | Google Search Console | 👤 | collegare il sito e inviare la sitemap |
+| 🟡 | Google Search Console | 👤 | tag di verifica in `app/layout.tsx`; premere Verifica e inviare la sitemap |
 | 🟡 | Leggibile senza JavaScript | ✅ | i testi della landing sono nell'HTML servito |
 | 🟡 | Anteprima social e favicon | ✅ | Open Graph 1200×630; la favicon era quella predefinita di Next.js, ora è del sito, con l'icona per iPhone (**corretto ora**) |
 | 🟡 | Link rotti | ✅ | pagine del sito controllate online |

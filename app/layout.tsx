@@ -46,6 +46,8 @@ export const metadata: Metadata = {
     title: SITE_TITLE,
     description: SITE_DESCRIPTION,
   },
+  // Prova a Google Search Console che il sito è nostro: togliendolo si perde l'accesso.
+  verification: { google: "b2fOLkCaZbtFSH4SD_NquQqUKahHmg__EtutIHzTdaQ" },
 };
 
 export const viewport: Viewport = {
