@@ -420,6 +420,19 @@ export function ItineraryDocument({ tripData, itinerary, weather, countryInfo }:
             <Link src={SITO} style={s.footerLink}>
               trip-tailor-ten.vercel.app
             </Link>
+            {/* Le licenze di Open-Meteo e world-countries chiedono il credito dove si vedono i dati. */}
+            {weather?.length ? " · Clima: " : null}
+            {weather?.length ? (
+              <Link src="https://open-meteo.com/" style={s.footerLink}>
+                Open-Meteo
+              </Link>
+            ) : null}
+            {countryInfo ? " · Paese: " : null}
+            {countryInfo ? (
+              <Link src="https://github.com/mledoze/countries" style={s.footerLink}>
+                world-countries (ODbL)
+              </Link>
+            ) : null}
           </Text>
           <Text
             style={s.footerPageNumber}

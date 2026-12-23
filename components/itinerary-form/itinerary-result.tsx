@@ -417,6 +417,37 @@ function PackingList({ weather }: { weather: DailyClimateAverage[] | null }) {
   );
 }
 
+/** Le licenze chiedono il link vicino ai dati, e qui il footer della landing non c'è. */
+function DataCredits() {
+  const link = "underline underline-offset-4";
+  return (
+    <p className="text-xs text-muted-foreground">
+      Clima:{" "}
+      <a href="https://open-meteo.com/" target="_blank" rel="noopener noreferrer" className={link}>
+        Open-Meteo
+      </a>
+      . Locali: ©{" "}
+      <a
+        href="https://www.openstreetmap.org/copyright"
+        target="_blank"
+        rel="noopener noreferrer"
+        className={link}
+      >
+        contributori di OpenStreetMap
+      </a>
+      . Luoghi:{" "}
+      <a href="https://locationiq.com" target="_blank" rel="noopener noreferrer" className={link}>
+        Search by LocationIQ.com
+      </a>
+      . Paesi:{" "}
+      <a href="https://github.com/mledoze/countries" target="_blank" rel="noopener noreferrer" className={link}>
+        world-countries
+      </a>{" "}
+      (ODbL).
+    </p>
+  );
+}
+
 export function ItineraryResult({
   tripData,
   itinerary,
@@ -741,6 +772,7 @@ export function ItineraryResult({
         </motion.div>
 
         <PackingList weather={weather} />
+        <DataCredits />
 
         <div className="flex flex-wrap items-center gap-3">
           <Button type="button" onClick={handleDownloadPdf} disabled={pdfState === "loading"} className="gap-2">

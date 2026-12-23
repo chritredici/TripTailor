@@ -11,8 +11,14 @@ const NAVIGA = [
 
 const FONTI = [
   { cosa: "Itinerari", chi: "Google Gemini" },
-  { cosa: "Clima", chi: "Open-Meteo", nota: "media storica, non una previsione" },
-  { cosa: "Luoghi", chi: "LocationIQ" },
+  // Open-Meteo (CC BY 4.0) e LocationIQ (piano gratuito, con questo testo) chiedono il link.
+  {
+    cosa: "Clima",
+    chi: "Open-Meteo",
+    href: "https://open-meteo.com/",
+    nota: "media storica, non una previsione",
+  },
+  { cosa: "Luoghi", chi: "Search by LocationIQ.com", href: "https://locationiq.com" },
   // Il collegamento a openstreetmap.org/copyright non è decorativo: le linee guida
   // sull'attribuzione ODbL lo richiedono esplicitamente. Non trasformarlo in testo semplice.
   {
@@ -20,6 +26,12 @@ const FONTI = [
     chi: "OpenStreetMap",
     href: "https://www.openstreetmap.org/copyright",
     nota: "© i contributori, licenza ODbL",
+  },
+  {
+    cosa: "Paesi",
+    chi: "world-countries",
+    href: "https://github.com/mledoze/countries",
+    nota: "licenza ODbL",
   },
 ];
 

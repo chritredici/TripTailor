@@ -486,3 +486,16 @@ describe("ItineraryResult — dettaglio di un'attività", () => {
     await waitFor(() => expect(screen.queryByRole("dialog")).toBeNull());
   });
 });
+
+it("porta i link alle fonti dei dati che le licenze chiedono", () => {
+  renderResult();
+
+  for (const [nome, indirizzo] of [
+    ["Open-Meteo", "https://open-meteo.com/"],
+    ["contributori di OpenStreetMap", "https://www.openstreetmap.org/copyright"],
+    ["Search by LocationIQ.com", "https://locationiq.com"],
+    ["world-countries", "https://github.com/mledoze/countries"],
+  ]) {
+    expect(screen.getByRole("link", { name: nome })).toHaveAttribute("href", indirizzo);
+  }
+});

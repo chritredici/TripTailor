@@ -97,9 +97,13 @@ describe("PDF dell'itinerario", () => {
 
   it("rimanda al sito da ogni pagina, con link cliccabile", () => {
     const annotazioni = raw.match(/\/URI\s*\(([^)]*)\)/g) || [];
-    // una per pagina: copertina + un giorno ciascuna
-    expect(annotazioni.length).toBe(PDF_FIXTURE.itinerary.days.length + 1);
-    expect(annotazioni.every((a) => a.includes("trip-tailor-ten.vercel.app"))).toBe(true);
+    // una per pagina: copertina + un giorno ciascuna, e accanto i crediti a Open-Meteo e world-countries
+    const pagine = PDF_FIXTURE.itinerary.days.length + 1;
+    const verso = (sito: string) => annotazioni.filter((a) => a.includes(sito)).length;
+    expect(verso("trip-tailor-ten.vercel.app")).toBe(pagine);
+    expect(verso("open-meteo.com")).toBe(pagine);
+    expect(verso("mledoze/countries")).toBe(pagine);
+    expect(annotazioni).toHaveLength(pagine * 3);
   });
 
   /**
@@ -191,6 +195,11 @@ describe("ItineraryDocument — lista della valigia", () => {
     // La provenienza del dato viaggia con la lista: senza, il documento che ci si
     // porta dietro leggerebbe come una previsione.
     expect(cercaTesto(FREDDO, "Dalle medie storiche")).toHaveLength(1);
+  });
+
+  it("col clima il documento porta il link a Open-Meteo che la licenza chiede", () => {
+    expect(cercaTesto(FREDDO, "Open-Meteo")).toHaveLength(1);
+    expect(cercaTesto(null, "Open-Meteo")).toHaveLength(0);
   });
 
   it("senza dati climatici il documento non ha la lista", () => {

@@ -5,7 +5,17 @@
 export function PrivacyNote({ luogo }: { luogo: "destinazione" | "città di partenza" }) {
   return (
     <p className="mx-auto mt-3 max-w-[46ch] text-center text-xs text-muted-foreground">
-      Ciò che inserisci va a Google Gemini; la {luogo}, già mentre la scrivi, a LocationIQ.{" "}
+      Ciò che inserisci va a Google Gemini; la {luogo}, già mentre la scrivi, a LocationIQ (
+      {/* Il piano gratuito di LocationIQ chiede il link, con questo testo, dove lo si usa. */}
+      <a
+        href="https://locationiq.com"
+        target="_blank"
+        rel="noopener noreferrer"
+        className="underline underline-offset-4"
+      >
+        Search by LocationIQ.com
+      </a>
+      ).{" "}
       {/* In un'altra scheda: in questa si perderebbe ciò che è già stato scritto. */}
       <a
         href="/#dati-personali"

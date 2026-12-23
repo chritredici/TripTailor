@@ -37,6 +37,8 @@ export default defineConfig({
         test: {
           name: "dom",
           environment: "jsdom",
+          // I test del form durano 3-5 s: coi 5 s di default, a macchina carica, scadono a caso.
+          testTimeout: 20_000,
           include: [DOM_TESTS],
           exclude,
           setupFiles: ["./vitest.setup.dom.ts"],
