@@ -109,7 +109,7 @@ const MIN_CALL_TIMEOUT_MS = 8_000;
 
 // Flash Lite per primo come in generate-itinerary: stessa ragione (è più rapido e ha
 // quote più larghe), e qui la risposta chiesta è per giunta molto più corta.
-const GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest"];
+const GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-flash-latest"];
 
 export interface DinnerSuggestion {
   date: string;

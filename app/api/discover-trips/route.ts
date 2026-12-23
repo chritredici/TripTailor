@@ -21,10 +21,12 @@ import { computeDeadline, getCallAttemptBudget } from "@/lib/gemini-call-budget"
 // demand"); gemini-flash-lite-latest (Gemini 3.5 Flash Lite) fa lo stesso lavoro in 17s,
 // e in 28s sui 14 giorni massimi. Con l'ordine precedente il primo tentativo sforava il
 // tetto, e un timeout esce dal ciclo senza fallback (vedi il catch piu' sotto): l'utente
-// vedeva un 502 dopo 55s. Il modello piu' lento resta come seconda scelta. L'ordine e'
+// vedeva un 502 dopo 55s. Il modello piu' lento resta come ultima scelta.
+// In mezzo c'e' un secondo modello veloce (2026-12-23): quando il primo risponde 503, quello
+// lento consumava tutto il tempo rimasto e l'utente vedeva comunque un errore. L'ordine e'
 // anche piu' gentile con le quote del livello gratuito: 500 richieste al giorno su Flash
 // Lite contro 20 su Flash.
-const GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-flash-latest"];
+const GEMINI_MODELS = ["gemini-flash-lite-latest", "gemini-3.1-flash-lite", "gemini-flash-latest"];
 
 // Ceiling di Vercel Hobby (e ben sotto quello Pro): la funzione viene comunque
 // terminata dalla piattaforma a questo limite, qualunque valore dichiariamo qui.

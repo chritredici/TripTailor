@@ -1,6 +1,7 @@
 import { afterAll, beforeAll, describe, it, expect, vi, beforeEach, afterEach } from "vitest";
 import { addDays } from "date-fns";
 import { startOfToday, toCalendarDate } from "@/lib/calendar-date";
+import { ApiError } from "@google/genai";
 import { POST } from "./route";
 
 // La risposta di Gemini è simulata a livello di SDK: il resto del modulo (ApiError,
@@ -301,7 +302,7 @@ describe("POST /api/generate-itinerary — risposta del modello", () => {
 
     expect(response.status).toBe(502);
     expect((await response.json()).error).toBe("invalid_response");
-    expect(generateContent).toHaveBeenCalledTimes(2);
+    expect(generateContent).toHaveBeenCalledTimes(3);
   });
 
   it("risponde subito con content_blocked su un blocco di contenuto, senza ritentare", async () => {
@@ -312,5 +313,19 @@ describe("POST /api/generate-itinerary — risposta del modello", () => {
     expect(response.status).toBe(400);
     expect((await response.json()).error).toBe("content_blocked");
     expect(generateContent).toHaveBeenCalledTimes(1);
+  });
+
+  // Il modello lento, provato subito dopo un 503, consumava tutto il tempo rimasto e
+  // finiva in errore (visto in produzione il 2026-12-23): prima va provato l'altro veloce.
+  it("dopo un sovraccarico passa all'altro modello veloce, non a quello lento", async () => {
+    generateContent
+      .mockRejectedValueOnce(new ApiError({ message: "high demand", status: 503 }))
+      .mockResolvedValueOnce(geminiResponse(itineraryText(tripDates), "STOP"));
+
+    const response = await POST(jsonRequest(validBody));
+
+    expect(response.status).toBe(200);
+    const modelli = generateContent.mock.calls.map(([chiamata]) => chiamata.model);
+    expect(modelli).toEqual(["gemini-flash-lite-latest", "gemini-3.1-flash-lite"]);
   });
 });
