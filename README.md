@@ -59,7 +59,7 @@ Servono **due chiavi**, entrambe con un piano gratuito sufficiente per sviluppar
 Open-Meteo non richiede chiave.
 
 ```bash
-git clone https://github.com/chrii13/TripTailor.git
+git clone https://github.com/chritredici/TripTailor.git
 cd TripTailor
 npm install
 cp .env.local.example .env.local   # poi inserisci le due chiavi
@@ -151,4 +151,4 @@ Google Gemini · LocationIQ · Open-Meteo
 
 ---
 
-Progetto personale. Segnalazioni e proposte: [issue del repository](https://github.com/chrii13/TripTailor/issues).
+Progetto personale. Segnalazioni e proposte: [issue del repository](https://github.com/chritredici/TripTailor/issues).

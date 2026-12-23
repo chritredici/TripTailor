@@ -1,6 +1,6 @@
 import Link from "next/link";
 
-const REPO = "https://github.com/chrii13/TripTailor";
+const REPO = "https://github.com/chritredici/TripTailor";
 
 const NAVIGA = [
   { href: "#destinazioni", label: "Destinazioni" },

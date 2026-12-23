@@ -12,7 +12,7 @@
 *Claude: Update this section automatically as the project evolves.*
 
 - **Project Name:** "TripTailor" — Web App (MVP) + Mobile App per la creazione automatica di itinerari di viaggio personalizzati (AI, meteo, export calendario).
-- **Produzione:** https://trip-tailor-ten.vercel.app/ (Vercel, deploy automatico da `master` su GitHub — repository https://github.com/chrii13/TripTailor).
+- **Produzione:** https://trip-tailor-ten.vercel.app/ (Vercel, deploy automatico da `master` su GitHub — repository https://github.com/chritredici/TripTailor).
 - **Tech Stack:** Next.js (App Router, TypeScript), Tailwind CSS, shadcn/ui, react-hook-form + zod, framer-motion (animazioni landing page). AI: Google Gemini (`@google/genai`), due modelli in cascata — `gemini-flash-lite-latest` per primo, `gemini-flash-latest` come fallback (vedi "Ordine dei modelli Gemini" più sotto). Autocompletamento destinazione: LocationIQ (`LOCATIONIQ_API_KEY`). Meteo: Open-Meteo (`archive-api.open-meteo.com`, nessuna chiave — media climatica storica, non una previsione: si chiedono fino a 5 anni ma `getClimateAverages` degrada di proposito a meno quando il tempo stringe, per questo nessun testo dell'app promette un numero di anni — vedi "Consigli sulla valigia" più sotto). Locali per il consiglio sulla cena: OpenStreetMap via Overpass (`api.overpass.ch` con chiave `OVERPASS_API_KEY` dal 2026-11-14 — l'istanza pubblica `overpass-api.de` ci risponde 406 —, dati ODbL — attribuzione nel footer, vedi "Consigli sulla cena" più sotto). Calendario: Google Calendar API / libreria `ics` (fase futura). Mobile: da definire (fase futura).
 - **Primary Commands:**
   - **Dev:** `npm run dev`
